@@ -23,32 +23,29 @@ running on Raspberry Pi 5 to control a guitar feedback loop system.
 
 - monitor RMS level (root mean square - primary metric for control)
 - also calculate zero-crossing rate and peak (not currently used in control)
-- implement threshold-based decision making (critical high >0.8, comfort zone
-  0.2-0.5, critical low <0.05)
+- two thresholds drive control, `too_loud` and `too_quiet` (values in
+  `config/runtime.exs`, changeable live through
+  `HendrixHomeostat.RuntimeConfig`)
 
 ### Control philosophy: Ashby-style ultrastability
 
 The system implements a **double feedback loop** inspired by W. Ross Ashby's
-homeostat:
+homeostat. The `HendrixHomeostat.ControlLoop` moduledoc has the detail.
 
 **First-order loop (homeostasis):**
 
-- RMS too high (≥0.8) → stop random track (damping)
-- RMS too low (≤0.05) → start recording (excitation)
-- Stable too long → clear track (anti-stasis)
-- Controls only tracks 1-2 for simplicity
+- RMS at or above `too_loud` → stop a random track (damping)
+- RMS at or below `too_quiet` → start recording on a random track (excitation)
+- between the thresholds → do nothing
+- controls only tracks 1-2 for simplicity
 
 **Second-order loop (ultrastability):**
 
-- When first-order control fails (e.g., oscillating >10 times between extremes
-  in 100 samples over 60 seconds)
-- System randomly changes track parameters:
-  - Track 1: volume (5 levels) + speed (5 levels) - the "experimental" track
-  - Track 2: volume (5 levels) only - the "anchor" track
-- This creates 125 possible configurations to explore
-- Like Ashby's uniselector, system searches for parameter combinations that
-  achieve equilibrium
-- Asymmetry aids stability (functional differentiation)
+- when the first-order loop oscillates (`oscillation_threshold` crossings
+  between too quiet and too loud in the recent transition history), the system
+  picks new random volumes for tracks 1 and 2
+- like Ashby's uniselector, it searches the 25 volume combinations (5 levels per
+  track) for one that reaches equilibrium
 
 ## Development workflow
 
