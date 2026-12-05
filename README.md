@@ -27,9 +27,9 @@ for the modified Nerves system that enables audio capture on Raspberry Pi 5.
 | Ashby's Homeostat          | Audio System                                               |
 | -------------------------- | ---------------------------------------------------------- |
 | Magnetic needle position   | Audio RMS level                                            |
-| Essential variable bounds  | Critical thresholds (0.05 < RMS < 0.8)                     |
+| Essential variable bounds  | Thresholds (0.1 < RMS < 0.5)                               |
 | First-order feedback       | Start/stop/clear tracks to maintain RMS bounds             |
-| Uniselector switching      | Random parameter changes (volume, speed)                   |
+| Uniselector switching      | Random parameter changes (track volumes)                    |
 | Second-order adaptation    | Finding parameter configurations that achieve equilibrium  |
 | Ultrastability             | System reconfigures itself when first-order control fails  |
 
@@ -42,22 +42,27 @@ This system implements a **double feedback loop** faithful to Ashby's original d
 Maintains RMS audio level within bounds by controlling tracks 1-2:
 
 ```
-Critical high (≥0.8) ──→ Stop random track (damping)
+Too loud (RMS ≥ 0.5) ──→ Stop random track (damping)
 
-Comfort zone (0.2-0.5) ──→ Stable operation / anti-stasis check
+Between thresholds ──→ Do nothing
 
-Critical low (≤0.05) ──→ Start recording (excitation)
+Too quiet (RMS ≤ 0.1) ──→ Start recording (excitation)
 ```
 
 **Track actions:**
-- **Too quiet (RMS ≤ 0.05)**: Start recording on track 1 or 2
-- **Too loud (RMS ≥ 0.8)**: Stop track 1 or 2
-- **Too stable (30s, variance <0.02)**: Clear track 1 or 2 (anti-stasis)
+- **Too quiet (RMS ≤ 0.1)**: Start recording on track 1 or 2
+- **Too loud (RMS ≥ 0.5)**: Stop track 1 or 2
+
+Each action is delayed by a random 0 to `max_action_delay_ms` (default 2000 ms)
+to vary the loop lengths. The thresholds, oscillation threshold and delay can be
+changed at runtime from IEx with `HendrixHomeostat.RuntimeConfig` (see
+[CONFIG.md](CONFIG.md)).
 
 ### Second-order loop (ultrastability)
 
-When first-order control fails to stabilize (>10 oscillations between critical
-thresholds over 60 seconds), the system triggers **parameter reconfiguration**:
+When first-order control fails to stabilize (6 or more crossings between too
+quiet and too loud in the recent transition history), the system triggers
+**parameter reconfiguration**:
 
 **Randomly changes track parameters:**
 - Track 1 volume: {25, 50, 75, 100, 127} (5 levels)
@@ -79,8 +84,8 @@ circuit parameters until finding a stable configuration. The system performs
 
 ## Audio behaviour goals
 
-1. **Dynamic equilibrium**: system seeks balance but never stasis
-2. **Sonic variety**: track configurations change based on both necessity and boredom
+1. **Dynamic equilibrium**: system seeks balance without a fixed setpoint
+2. **Sonic variety**: track volumes change at random when the system oscillates
 3. **Self-organisation**: system finds its own stable loop configurations
 4. **Resilience**: recovers from both silence and overload
 

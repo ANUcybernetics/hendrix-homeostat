@@ -21,7 +21,7 @@ Audio analysis parameters for monitoring the feedback loop.
 
 - **device_name** (string):
   - Host target: path to a WAV file for testing (e.g., "test.wav")
-  - RPi5 target: ALSA device identifier (e.g., "hw:2,0" for Presonus Revelator io24)
+  - RPi5 target: ALSA device identifier (default "hw:CARD=R24,DEV=0" for Presonus Revelator io24)
 
 - **update_rate** (integer, default: 10): Analysis update frequency in Hz. Should match buffer_size/sample_rate.
 
@@ -31,39 +31,41 @@ MIDI output settings for controlling the Boss RC-600 loop station.
 
 - **device_name** (string):
   - Host target: dummy device name for testing (e.g., "test_midi")
-  - RPi5 target: MIDI device path (e.g., "/dev/midi1")
+  - RPi5 target: ALSA device identifier (default "hw:CARD=R24,DEV=0")
 
 - **channel** (integer, default: 1): MIDI channel number. Valid range: 1-16.
 
 ### Control thresholds
 
-Threshold values for the homeostat's decision-making logic. All thresholds are normalized RMS level values (0.0-1.0).
+Values for the homeostat's decision-making logic, under the `control` key. These
+can be changed at runtime with `HendrixHomeostat.RuntimeConfig` (`RuntimeConfig.set/2`,
+`update/1`, `reset/0`) without a reboot.
 
-- **critical_high** (float, default: 0.8): Upper threshold. When RMS exceeds this, system applies dampen patches.
+- **too_loud** (float, default: 0.5): Upper threshold, as a normalised RMS level (0.0-1.0). When RMS reaches this, the system stops track 1 or 2.
 
-- **comfort_zone_max** (float, default: 0.5): Upper bound of comfort zone. No action taken within comfort zone.
+- **too_quiet** (float, default: 0.1): Lower threshold, as a normalised RMS level (0.0-1.0). When RMS falls to this, the system starts recording on track 1 or 2.
 
-- **comfort_zone_min** (float, default: 0.2): Lower bound of comfort zone.
+- **oscillation_threshold** (integer, default: 6): Number of crossings between too quiet and too loud, in the recent transition history, that triggers a random change to the track 1 and 2 volumes.
 
-- **critical_low** (float, default: 0.05): Lower threshold. When RMS falls below this, system applies boost patches.
+- **max_action_delay_ms** (integer, default: 2000): Each track action is delayed by a random time between 0 and this many milliseconds, to vary loop lengths.
 
-- **stability_threshold** (float, default: 0.02): RMS variance threshold. If variance stays below this for stability_duration, the anti-stasis mechanism triggers.
-
-- **stability_duration** (integer, default: 30000): Time in milliseconds that the system must be stable before triggering perturbation.
-
-**Validation**: The configuration system ensures: critical_low < comfort_zone_min < comfort_zone_max < critical_high
+**Validation**: too_quiet must be less than too_loud.
 
 ### RC-600 CC mapping
 
 MIDI Control Change numbers for controlling RC-600 loop station tracks. These map to ASSIGN settings configured on the RC-600 hardware.
 
-See `RC600_SETUP.md` for complete configuration instructions.
+See "RC-600 MIDI configuration" in `README.md` for the ASSIGN settings.
 
-- **track1_rec_play** through **track6_rec_play** (integers, CC#1-6): Control Change numbers to trigger recording/playback/overdub on each track.
+- **track1_rec_play**, **track2_rec_play**, **track3_rec_play** through **track6_rec_play** (integers, default CC#1, 2, 11-14): Control Change numbers to trigger recording/playback on each track.
 
-- **track1_stop** through **track6_stop** (integers, CC#11-16): Control Change numbers to stop each track.
+- **track1_stop**, **track2_stop**, **track3_stop** through **track6_stop** (integers, default CC#3, 4, 15-18): Control Change numbers to stop each track.
 
-- **track1_clear** through **track4_clear** (integers, CC#21-24): Control Change numbers to clear/erase each track.
+- **track1_clear**, **track2_clear**, **track3_clear**, **track4_clear** (integers, default CC#5, 6, 19, 20): Control Change numbers to clear each track. All four tracks are cleared at startup.
+
+- **track1_volume**, **track2_volume** (integers, default CC#7, 8): Control Change numbers that set the track level (0-127).
+
+The automatic control uses tracks 1 and 2 only; tracks 3-6 are for manual control.
 
 All CC numbers must be in the valid range supported by RC-600 ASSIGN: 1-31 or 64-95.
 
@@ -71,9 +73,9 @@ All CC numbers must be in the valid range supported by RC-600 ASSIGN: 1-31 or 64
 
 Module names for pluggable backend implementations. Allows testing on host without hardware.
 
-- **midi_backend** (module atom):
-  - Host target: `HendrixHomeostat.MidiBackend.InMemory` (logs MIDI commands)
-  - RPi5 target: `HendrixHomeostat.MidiBackend.Amidi` (sends actual MIDI via amidi)
+- **midi** (module atom):
+  - Host target: `HendrixHomeostat.Midi.TestSpy` in the test environment, otherwise `HendrixHomeostat.Midi.Amidi` (as on RPi5)
+  - RPi5 target: `HendrixHomeostat.Midi.Amidi` (sends actual MIDI via amidi)
 
 - **audio_backend** (module atom):
   - Host target: `HendrixHomeostat.AudioBackend.File` (reads from WAV file)

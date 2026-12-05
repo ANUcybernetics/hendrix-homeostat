@@ -13,10 +13,11 @@ Convenient aliases:
 
 Quick configuration commands:
   RC.get()                              # Show all current settings
-  RC.set(:comfort_zone_max, 0.7)        # Make it louder
-  RC.set(:comfort_zone_max, 0.3)        # Make it quieter
-  RC.set(:min_action_interval, 5000)    # Slower changes (5 seconds)
-  RC.update(%{comfort_zone_max: 0.6, min_action_interval: 3000})
+  RC.set(:too_loud, 0.7)                # Tolerate more level before stopping tracks
+  RC.set(:too_quiet, 0.05)              # Tolerate more silence before recording
+  RC.set(:oscillation_threshold, 8)     # More crossings before changing volumes
+  RC.set(:max_action_delay_ms, 3000)    # Longer random delay before each action
+  RC.update(%{too_loud: 0.6, too_quiet: 0.15})
   RC.reset()                            # Reset to defaults
 
 Current settings:
