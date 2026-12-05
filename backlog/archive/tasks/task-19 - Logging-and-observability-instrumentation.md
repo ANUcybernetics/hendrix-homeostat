@@ -3,7 +3,8 @@ id: task-19
 title: Logging and observability instrumentation
 status: To Do
 assignee: []
-created_date: '2025-10-10 10:34'
+created_date: '2025-10-10T10:34:00Z'
+updated_date: '2026-12-05T12:14:34Z'
 labels:
   - elixir
   - observability
@@ -33,3 +34,9 @@ Add comprehensive logging throughout the system to enable debugging and observat
 - [ ] #12 Logs verified readable and useful for debugging on hardware
 - [ ] #13 Logging overhead measured, no impact on control loop timing
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: unstarted plan from Oct 2025 in a project dormant since Nov 2025. Partly covered already: RingLogger and info level on target (config/target.exs), SSH IEx via nerves_ssh, Logger calls in each GenServer. No telemetry events or measurement were added.
+<!-- SECTION:NOTES:END -->

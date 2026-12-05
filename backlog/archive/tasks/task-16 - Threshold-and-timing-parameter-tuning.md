@@ -3,7 +3,8 @@ id: task-16
 title: Threshold and timing parameter tuning
 status: To Do
 assignee: []
-created_date: '2025-10-10 10:34'
+created_date: '2025-10-10T10:34:00Z'
+updated_date: '2026-12-05T12:14:34Z'
 labels:
   - tuning
   - configuration
@@ -29,3 +30,9 @@ Tune control loop parameters through empirical testing with real guitar playing.
 - [ ] #7 Final configuration values updated in config/config.exs with rationale comments
 - [ ] #8 System demonstrates stable homeostat behavior in extended testing session
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: written for the patch-bank/comfort-zone/anti-stasis controller, which was replaced by track control (08c2a5e) and the two-threshold loop (69b8f19); thresholds were retuned on hardware in 5f988e0 and are tunable live via RuntimeConfig.
+<!-- SECTION:NOTES:END -->

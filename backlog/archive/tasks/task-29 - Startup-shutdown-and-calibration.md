@@ -4,6 +4,7 @@ title: Startup, shutdown, and calibration
 status: To Do
 assignee: []
 created_date: '2025-10-11'
+updated_date: '2026-12-05T12:14:35Z'
 labels:
   - elixir
   - nerves
@@ -34,6 +35,12 @@ Implement proper startup sequence, graceful shutdown, and initial calibration pr
 - [ ] #11 Health check: simple TCP endpoint returns "ok" when system running (for monitoring)
 - [ ] #12 Documentation: instructions for initial calibration and threshold tuning
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: unstarted plan from Oct 2025 in a project dormant since Nov 2025. Only startup clearing of tracks was done (136efbb, 798c7ea); no device detection, calibration mode, health endpoint or persistence.
+<!-- SECTION:NOTES:END -->
 
 ## Calibration workflow
 

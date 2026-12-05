@@ -1,9 +1,10 @@
 ---
 id: task-14
 title: RC-600 MIDI setup and test procedure documentation
-status: To Do
+status: Done
 assignee: []
-created_date: '2025-10-10 10:33'
+created_date: '2025-10-10T10:33:00Z'
+updated_date: '2026-12-05T12:14:28Z'
 labels:
   - documentation
   - midi
@@ -56,10 +57,16 @@ Configure one preset on the RC-600 with the 16 most important assigned functions
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Documentation file created at docs/rc600_midi_setup.md
-- [ ] #2 Documents how to configure MIDI assigns on RC-600 (16 assigns per memory)
-- [ ] #3 Provides recommended assign mapping for homeostat control (rhythm, track, overdub, etc.)
+- [x] #2 Documents how to configure MIDI assigns on RC-600 (16 assigns per memory)
+- [x] #3 Provides recommended assign mapping for homeostat control (rhythm, track, overdub, etc.)
 - [ ] #4 Documents Program Change mapping (PC 0-98 for memories 1-99)
 - [ ] #5 Includes testing procedure with amidi to verify commands received by RC-600
 - [ ] #6 Documents limitations (no direct low-level parameter control, per-memory assigns)
 - [ ] #7 Includes reference links to RC-600 manual and MIDI implementation chart
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: RC-600 ASSIGN setup and CC mapping written in RC600_SETUP.md (08c2a5e), then consolidated into README.md's 'RC-600 MIDI configuration' section (806f9fe). Program Change mapping is moot since patch control was removed; no amidi test procedure or manual links were written.
+<!-- SECTION:NOTES:END -->

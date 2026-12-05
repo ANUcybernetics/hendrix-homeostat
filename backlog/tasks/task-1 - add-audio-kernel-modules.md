@@ -1,10 +1,10 @@
 ---
 id: task-1
 title: add audio kernel modules
-status: In Progress
+status: Done
 assignee: []
-created_date: '2025-10-10 05:02'
-updated_date: '2025-10-10 05:43'
+created_date: '2025-10-10T05:02:00Z'
+updated_date: '2026-12-05T12:14:27Z'
 labels:
   - nerves
   - audio
@@ -23,10 +23,10 @@ Add USB audio/MIDI support to custom Nerves system for Raspberry Pi 5. The base 
 <!-- AC:BEGIN -->
 - [x] #1 Fork or create custom Nerves system based on nerves_system_rpi5
 - [x] #2 Enable required kernel modules via Buildroot menuconfig (BR2_PACKAGE_ALSA_UTILS, BR2_PACKAGE_ALSA_UTILS_APLAY, BR2_PACKAGE_ALSA_UTILS_AMIDI, USB sound device support, snd_usbmidi_lib)
-- [ ] #3 Rebuild system with audio/MIDI modules included (IN PROGRESS - firmware build running)
-- [ ] #4 Verify USB device recognition with lsusb
-- [ ] #5 Test audio playback/capture with aplay -l and arecord -l
-- [ ] #6 Test MIDI devices with amidi -l
+- [x] #3 Rebuild system with audio/MIDI modules included (IN PROGRESS - firmware build running)
+- [x] #4 Verify USB device recognition with lsusb
+- [x] #5 Test audio playback/capture with aplay -l and arecord -l
+- [x] #6 Test MIDI devices with amidi -l
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -92,3 +92,9 @@ mix firmware
 - Presonus vendor-specific features won't work (StudioLive mode, UC Surface, DSP)
 - Device will operate as class-compliant USB audio/MIDI interface only
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: custom system ANUcybernetics/nerves_system_rpi5_audio is the target system in mix.exs (lock 410402d); device names for capture and MIDI were identified on hardware and pinned to hw:CARD=R24,DEV=0 in de841a7, with S32_LE capture working in dbe6c8a.
+<!-- SECTION:NOTES:END -->

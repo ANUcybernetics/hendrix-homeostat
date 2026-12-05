@@ -3,7 +3,8 @@ id: task-17
 title: Patch bank configuration and mapping
 status: To Do
 assignee: []
-created_date: '2025-10-10 10:34'
+created_date: '2025-10-10T10:34:00Z'
+updated_date: '2026-12-05T12:14:34Z'
 labels:
   - configuration
   - midi
@@ -29,3 +30,9 @@ Define and configure the three patch banks (boost, dampen, random) with appropri
 - [ ] #6 ControlLoop verified to select from correct banks based on control state
 - [ ] #7 Patch changes verified to produce expected sonic results
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: patch banks were replaced by RC-600 track manipulation via MIDI CC in 08c2a5e; there is no patch-bank config left to map.
+<!-- SECTION:NOTES:END -->

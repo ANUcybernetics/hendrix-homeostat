@@ -3,7 +3,8 @@ id: task-18
 title: Firmware building and flashing documentation
 status: To Do
 assignee: []
-created_date: '2025-10-10 10:34'
+created_date: '2025-10-10T10:34:00Z'
+updated_date: '2026-12-05T12:14:34Z'
 labels:
   - documentation
   - nerves
@@ -30,3 +31,9 @@ Document the complete procedure for building firmware and flashing to SD card fo
 - [ ] #7 Includes first-boot verification steps (SSH access, IEx.pry, module checks)
 - [ ] #8 Documents how to update running firmware without full rebuild
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: docs/deployment.md was never started and the project has had no feature work since Nov 2025; README.md 'Getting started' and AGENTS.md cover MIX_TARGET, deps.get, firmware and burn. Reopen if a full deployment guide is wanted.
+<!-- SECTION:NOTES:END -->

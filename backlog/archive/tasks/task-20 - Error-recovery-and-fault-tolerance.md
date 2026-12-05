@@ -3,7 +3,8 @@ id: task-20
 title: Error recovery and fault tolerance
 status: To Do
 assignee: []
-created_date: '2025-10-10 10:35'
+created_date: '2025-10-10T10:35:00Z'
+updated_date: '2026-12-05T12:14:35Z'
 labels:
   - elixir
   - reliability
@@ -32,3 +33,9 @@ Implement robust error recovery throughout the system. Handle Port crashes, MIDI
 - [ ] #11 Permanent failures logged with clear context (device path, error reason, recovery attempts)
 - [ ] #12 Supervision tree continues operating even if one child permanently fails
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: unstarted plan from Oct 2025 in a project dormant since Nov 2025; no backoff, circuit breaker or hotplug handling exists, and the supervisor uses default restart intensity. Reopen if the installation needs to run unattended.
+<!-- SECTION:NOTES:END -->
