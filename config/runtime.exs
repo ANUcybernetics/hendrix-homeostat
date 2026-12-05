@@ -115,4 +115,9 @@ else
     ],
     tailscale_auth_key: System.get_env("TAILSCALE_AUTH_KEY"),
     tailscale_hostname: "jimi"
+
+  # The web UI has no logins, so no session has to outlive a reboot: a key made
+  # at boot keeps one out of the repo and out of the firmware image.
+  config :hendrix_homeostat, HendrixHomeostatWeb.Endpoint,
+    secret_key_base: Base.encode64(:crypto.strong_rand_bytes(48))
 end
